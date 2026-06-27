@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Amir Hafiz</title>
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --navy:    #0D1B2A;
+      --navy2:   #162033;
+      --cream:   #F0EBE1;
+      --gold:    #C8A96E;
+      --muted:   #8A95A3;
+      --white:   #FFFFFF;
+      --radius:  4px;
+      --max:     1100px;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--navy);
+      color: var(--cream);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      background: rgba(13, 27, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(200, 169, 110, 0.15);
+    }
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 2.5rem;
+      padding-top: 5rem;
+      overflow: hidden;
+    }
+    .hero-watermark {
+          z-index: -1;
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      font-size: clamp(5rem, 12vw, 9rem);
+      font-weight: 900;
+      letter-spacing: 0.25em;
+      color: rgba(200, 169, 110, 0.06);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      text-transform: uppercase;
+    }
+    .hero-text { padding-right: 3rem; }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .hero-name {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .hero-name span { color: var(--gold); }
+    .hero-title {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+    }
+    .hero-bio {
+      font-size: 0.97rem;
+      color: var(--cream);
+      opacity: 0.8;
+      max-width: 38ch;
+      margin-bottom: 2.5rem;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.8rem;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: transform 0.15s, opacity 0.15s;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.88; }
+    .btn-primary { background: var(--gold); color: var(--navy); }
+    .btn-outline { border: 1px solid var(--gold); color: var(--gold); }
+
+    .hero-image-side {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .photo-frame {
+      position: relative;
+      width: clamp(200px, 30vw, 340px);
+      aspect-ratio: 3/4;
+    }
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      opacity: 0.4;
+    }
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: var(--navy2);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      border: 1px dashed rgba(200, 169, 110, 0.3);
+      color: var(--muted);
+    }
+    .photo-placeholder svg { opacity: 0.4; }
+    .photo-placeholder p { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.5; }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 6rem 2.5rem;
+    }
+    .section-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .section-heading {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--white);
+      margin-bottom: 3rem;
+      line-height: 1.2;
+    }
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1rem 0 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--navy2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--cream);
+      opacity: 0.8;
+      margin-bottom: 1rem;
+    }
+    .about-text p.placeholder-hint {
+      color: var(--muted);
+      opacity: 0.5;
+      font-style: italic;
+      font-size: 0.9rem;
+      border: 1px dashed rgba(138, 149, 163, 0.3);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .skill-tag {
+      padding: 0.4rem 1rem;
+      background: rgba(200, 169, 110, 0.1);
+      border: 1px solid rgba(200, 169, 110, 0.2);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .skill-tag.placeholder {
+      background: rgba(138, 149, 163, 0.08);
+      border-color: rgba(138, 149, 163, 0.2);
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--navy); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--navy2);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(200, 169, 110, 0.1);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(200, 169, 110, 0.35);
+    }
+    .project-thumb {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #162033 0%, #0f1e30 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px dashed rgba(200, 169, 110, 0.15);
+    }
+    .project-thumb-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.5;
+    }
+    .project-body { padding: 1.4rem 1.6rem 1.8rem; }
+    .project-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .project-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.2rem;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+    .project-link {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid rgba(200, 169, 110, 0.3);
+      padding-bottom: 1px;
+      transition: border-color 0.2s;
+    }
+    .project-link:hover { border-color: var(--gold); }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--navy2); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: rgba(200, 169, 110, 0.2);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 0.5rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      transform: translateX(-3px);
+    }
+    .timeline-date {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .timeline-role {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.15rem;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+    .timeline-company {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--cream);
+      opacity: 0.7;
+      max-width: 55ch;
+      font-style: italic;
+    }
+    .timeline-placeholder {
+      border: 1px dashed rgba(138, 149, 163, 0.25);
+      border-radius: var(--radius);
+      padding: 0.6rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--navy); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-intro { color: var(--cream); opacity: 0.8; max-width: 42ch; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.9rem; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: var(--cream);
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .contact-item:hover { color: var(--gold); }
+    .contact-icon {
+      width: 36px; height: 36px;
+      background: rgba(200, 169, 110, 0.1);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+    .contact-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .contact-value { opacity: 0.7; font-style: italic; font-size: 0.9rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 2.5rem;
+      background: var(--navy2);
+      border-top: 1px solid rgba(200, 169, 110, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 100%;
+    }
+    footer p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .footer-logo {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 7rem 1.5rem 4rem;
+        text-align: center;
+      }
+      .hero-text { padding-right: 0; margin-bottom: 3rem; }
+      .hero-bio { margin: 0 auto 2.5rem; }
+      .hero-ctas { justify-content: center; }
+      .hero-watermark { display: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      section { padding: 4rem 1.5rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">AH</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Educations</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#music">Music</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-watermark">Portfolio</div>
+
+    <div class="hero-text">
+      <p class="hero-eyebrow">Portfolio · 2026</p>
+      <h1 class="hero-name">
+        Amir<br>
+        <span>Hafiz</span>
+      </h1>
+      <p class="hero-title">UiTM Student</p>
+      <p class="hero-bio">
+        Loves to record music and play games in free time
+        
+      </p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-image-side">
+      <div class="photo-frame">
+        <a href="pic/personal2.jpg" target="_blank" style="position:relative;z-index:10;display:block;">
+  <img src="pic/personal2.jpg" alt="Your Name" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+</a>
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          <p>My Picture</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <p class="section-label">About Me</p>
+      <h2 class="section-heading">Who I Am</h2>
+      <div class="divider"></div>
+      <div class="about-grid">
+        <div class="about-text">
+         
+          <br>
+          <p>
+           Hey, I'm Amir, a student at Universiti Teknologi Mara (UiTM) who spends his best hours behind a mic or a controller. Whether it's laying down a track, mixing sound, or getting lost in a game world, creativity and play are how I recharge. Always exploring the space where audio and art meet.
+          </p>
+          <p>
+            
+          </p>
+        </div>
+        <div>
+          <p class="section-label" style="margin-bottom:1rem;">Skills &amp; Tools</p>
+          <div class="skills-list">
+            
+            <span class="skill-tag">Playing Games</span>
+            <span class="skill-tag">Making Songs</span>
+            <span class="skill-tag">Sleep</span>
+            <span class="skill-tag">Playing Badminton</span>
+            <span class="skill-tag">Using Words</span>
+            <span class="skill-tag">Editing Videos</span>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+ <section id="projects">
+    <div class="section-inner">
+      <p class="section-label">Academic Journey</p>
+      <h2 class="section-heading">Education</h2>
+      <div class="divider"></div>
+      <div class="timeline">
+ 
+        <div class="timeline-item">
+          <p class="timeline-date">2012 – 2017</p>
+          <h3 class="timeline-role">Elementary School</h3>
+          <p class="timeline-company">SK SERI SITIAWAN · Seri Manjung, Perak</p>
+          <p class="timeline-desc">Took my UPSR at this school.</p>
+          <img src="pic/sklogo.jpg" alt="Elementary School Logo" style="width:64px;height:64px;object-fit:contain;margin-top:0.75rem;opacity:0.85;">
+       <img src="pic/sk.jpg" alt="Elementary School" style="width:100%;max-width:280px;height:160px;object-fit:cover;border-radius:4px;margin-top:0.75rem;border:1px solid rgba(200,169,110,0.2);display:block;">
+        </div>
+ 
+        <div class="timeline-item">
+          <p class="timeline-date">2018 – 2020</p>
+          <h3 class="timeline-role">Secondary School</h3>
+          <p class="timeline-company">SMK SERI SAMUDERA · Seri Manjung, Perak</p>
+          <p class="timeline-desc">Went to this higshcool for 3 years and decided to move</p>
+          <img src="pic/smkslogo.png" alt="Secondary School Logo" style="width:64px;height:64px;object-fit:contain;margin-top:0.75rem;opacity:0.85;">
+        <img src="pic/smks.png" alt="Secondary School" style="width:100%;max-width:280px;height:160px;object-fit:cover;border-radius:4px;margin-top:0.75rem;border:1px solid rgba(200,169,110,0.2);display:block;">
+        </div>
+
+          <div class="timeline-item">
+          <p class="timeline-date">2021 – 2023</p>
+          <h3 class="timeline-role">Secondary School</h3>
+          <p class="timeline-company">SMK AHMAD BOESTAMAM · Sitiawan, Perak</p>
+          <p class="timeline-desc">Took my SPM here and graduated high school</p>
+          <img src="pic/smkab.png" alt="Secondary School Logo" style="width:64px;height:64px;object-fit:contain;margin-top:0.75rem;opacity:0.85;">
+          <img src="pic/smkabb.jpg" alt="Secondary School" style="width:100%;max-width:280px;height:160px;object-fit:cover;border-radius:4px;margin-top:0.75rem;border:1px solid rgba(200,169,110,0.2);display:block;">        </div>
+ 
+        <div class="timeline-item">
+          <p class="timeline-date">2024 – 2026</p>
+          <h3 class="timeline-role">Diploma</h3>
+          <p class="timeline-company">Universiti Teknologi MARA, Rembau · Information Management</p>
+          <p class="timeline-desc">I learned a lot of new things about life in university life, this year is going to be my last year</p><!-- ← Replace or remove -->
+       <img src="pic/uitmlogo.png" alt="UiTM Logo" style="width:64px;height:64px;object-fit:contain;margin-top:0.75rem;opacity:0.85;">
+       <img src="pic/uitm.jpg" alt="UiTM Rembau" style="width:100%;max-width:280px;height:160px;object-fit:cover;border-radius:4px;margin-top:0.75rem;border:1px solid rgba(200,169,110,0.2);display:block;">
+        </div>
+ 
+      
+ 
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" style="background:var(--navy2);overflow:hidden;">
+    <div class="section-inner">
+      <p class="section-label">Background</p>
+      <h2 class="section-heading">Experience</h2>
+      <div class="divider"></div>
+
+      <div style="position:relative;padding:2rem 0;">
+
+        <!-- Center line -->
+        <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(200,169,110,0.4),transparent);transform:translateX(-50%);"></div>
+
+        <!-- ENTRY 1 — LEFT -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:3.5rem;position:relative;">
+          <div style="padding-right:3.5rem;text-align:right;position:relative;">
+            <div style="position:absolute;font-size:6rem;font-weight:900;color:rgba(200,169,110,0.05);right:3rem;top:50%;transform:translateY(-50%);line-height:1;pointer-events:none;">01</div>
+            <p style="font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem;">2023 – 2024</p>
+            <h3 style="font-family:Georgia,serif;font-size:1.2rem;color:white;margin-bottom:0.2rem;">Warehouse Picker</h3>
+            <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.6rem;">Delivery Heroes · Pandamart, Kajang</p>
+            <p style="font-size:0.88rem;color:var(--cream);opacity:0.7;max-width:38ch;margin-left:auto;">I was working as a Picker at Pandamart, Kajang. I learned a lot from working there — time management is a key to success.</p>
+         <img src="pic/kajang.jpg" alt="Pandamart Kajang" style="width:100%;max-width:280px;height:160px;object-fit:cover;border-radius:4px;margin-top:1rem;margin-left:auto;display:block;border:1px solid rgba(200,169,110,0.2);">
+        </div>
+          <div style="padding-left:3.5rem;"></div>
+          <div style="position:absolute;left:50%;top:1rem;width:12px;height:12px;background:var(--gold);border-radius:50%;transform:translateX(-50%);box-shadow:0 0 0 4px rgba(200,169,110,0.15);"></div>
+        </div>
+
+        <!-- ENTRY 2 — RIGHT -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:3.5rem;position:relative;">
+          <div style="padding-right:3.5rem;"></div>
+          <div style="padding-left:3.5rem;position:relative;">
+            <div style="position:absolute;font-size:6rem;font-weight:900;color:rgba(200,169,110,0.05);left:3rem;top:50%;transform:translateY(-50%);line-height:1;pointer-events:none;">02</div>
+            <p style="font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem;">2025 – 2025</p>
+            <h3 style="font-family:Georgia,serif;font-size:1.2rem;color:white;margin-bottom:0.2rem;">Warehouse Picker</h3>
+            <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.6rem;">Delivery Heroes · Pandamart, Bangi</p>
+            <p style="font-size:0.88rem;color:var(--cream);opacity:0.7;max-width:38ch;">I work here as a part timer to gain some money for supporting my university financial.</p>
+       <img src="pic/bangi.jpg" alt="Pandamart Bangi" style="width:100%;max-width:280px;height:160px;object-fit:cover;border-radius:4px;margin-top:1rem;border:1px solid rgba(200,169,110,0.2);">
+        </div>
+          <div style="position:absolute;left:50%;top:1rem;width:12px;height:12px;background:var(--gold);border-radius:50%;transform:translateX(-50%);box-shadow:0 0 0 4px rgba(200,169,110,0.15);"></div>
+        </div>
+
+        <!-- ENTRY 3 — LEFT -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative;">
+          <div style="padding-right:3.5rem;text-align:right;position:relative;">
+            <div style="position:absolute;font-size:6rem;font-weight:900;color:rgba(200,169,110,0.05);right:3rem;top:50%;transform:translateY(-50%);line-height:1;pointer-events:none;">03</div>
+            <p style="font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem;">2025 – 2025</p>
+            <h3 style="font-family:Georgia,serif;font-size:1.2rem;color:white;margin-bottom:0.2rem;">Waiter at Cafe</h3>
+            <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.6rem;">Aureum · Rembau</p>
+            <p style="font-size:0.88rem;color:var(--cream);opacity:0.7;max-width:38ch;margin-left:auto;">On weekends, I used to work at this cafe to gain some extra income.</p>
+          </div>
+          <div style="padding-left:3.5rem;"></div>
+          <div style="position:absolute;left:50%;top:1rem;width:12px;height:12px;background:var(--gold);border-radius:50%;transform:translateX(-50%);box-shadow:0 0 0 4px rgba(200,169,110,0.15);"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  
+<!-- MUSIC -->
+  <section id="music" style="background:linear-gradient(135deg,#1a1a1a 0%,#2a1a0a 60%,#1a0f00 100%);overflow:hidden;position:relative;">
+    <div style="position:absolute;top:50%;left:-2rem;transform:translateY(-50%);font-size:clamp(6rem,18vw,14rem);font-weight:900;color:rgba(255,85,0,0.06);white-space:nowrap;pointer-events:none;letter-spacing:0.1em;">SOUND</div>
+
+    <!-- Orange glow blob -->
+    <div style="position:absolute;top:-60px;right:10%;width:350px;height:350px;background:radial-gradient(circle,rgba(255,85,0,0.15) 0%,transparent 70%);pointer-events:none;border-radius:50%;"></div>
+
+    <div class="section-inner" style="position:relative;z-index:1;">
+      <p class="section-label" style="color:#ff5500;">Creative Side</p>
+      <h2 class="section-heading">I Also Make Music</h2>
+      <div class="divider" style="background:#ff5500;"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+        <div>
+          <!-- SoundCloud-style mini profile card -->
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,85,0,0.25);border-radius:8px;padding:1.4rem 1.6rem;margin-bottom:1.8rem;display:flex;align-items:center;gap:1rem;">
+            <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ff5500,#ff8800);flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+                <path d="M1.175 12.225c-.058 0-.108.05-.108.108l-.075 1.767.075 1.65c0 .058.05.108.108.108s.108-.05.108-.108l.083-1.65-.083-1.767c0-.058-.05-.108-.108-.108zm1.025-.45c-.067 0-.125.058-.125.125l-.092 2.192.092 2.025c0 .067.058.125.125.125s.125-.058.125-.125l.1-2.025-.1-2.192c0-.067-.058-.125-.125-.125zm1.05-.35c-.075 0-.142.067-.142.142l-.1 2.542.1 2.275c0 .075.067.142.142.142s.142-.067.142-.142l.117-2.275-.117-2.542c0-.075-.067-.142-.142-.142zm1.058-.175c-.083 0-.158.075-.158.158l-.108 2.717.108 2.408c0 .083.075.158.158.158s.158-.075.158-.158l.125-2.408-.125-2.717c0-.083-.075-.158-.158-.158zm5.283-3.6C9.367 7.65 8.55 8.475 8.55 9.5v8.35c0 .925.75 1.675 1.675 1.675h9.1C20.25 19.525 21 18.775 21 17.85V9.5c0-.925-.75-1.675-1.675-1.675-.342 0-.658.1-.925.275-.2-2.358-2.15-4.2-4.542-4.2-1.158 0-2.217.433-3.017 1.142z"/>
+              </svg>
+            </div>
+            <div>
+              <p style="color:white;font-weight:700;font-size:1rem;">not4mi</p>
+              <p style="color:rgba(255,255,255,0.45);font-size:0.8rem;">soundcloud.com/not4mi</p>
+            </div>
+          </div>
+
+          <p style="color:rgba(255,255,255,0.7);max-width:42ch;margin-bottom:2rem;line-height:1.8;font-size:0.95rem;">
+            Beyond the professional work, music is where I let everything else go.
+            Head over to my SoundCloud to hear what I've been making.
+            
+          </p>
+
+          <a href="https://soundcloud.com/not4mi" target="_blank" style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.75rem 1.8rem;background:#ff5500;color:white;border-radius:4px;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:700;transition:opacity 0.2s;" onmouseover="this.style.opacity=0.85" onmouseout="this.style.opacity=1">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M1.175 12.225c-.058 0-.108.05-.108.108l-.075 1.767.075 1.65c0 .058.05.108.108.108s.108-.05.108-.108l.083-1.65-.083-1.767c0-.058-.05-.108-.108-.108zm1.025-.45c-.067 0-.125.058-.125.125l-.092 2.192.092 2.025c0 .067.058.125.125.125s.125-.058.125-.125l.1-2.025-.1-2.192c0-.067-.058-.125-.125-.125zm1.05-.35c-.075 0-.142.067-.142.142l-.1 2.542.1 2.275c0 .075.067.142.142.142s.142-.067.142-.142l.117-2.275-.117-2.542c0-.075-.067-.142-.142-.142zm1.058-.175c-.083 0-.158.075-.158.158l-.108 2.717.108 2.408c0 .083.075.158.158.158s.158-.075.158-.158l.125-2.408-.125-2.717c0-.083-.075-.158-.158-.158zm5.283-3.6C9.367 7.65 8.55 8.475 8.55 9.5v8.35c0 .925.75 1.675 1.675 1.675h9.1C20.25 19.525 21 18.775 21 17.85V9.5c0-.925-.75-1.675-1.675-1.675-.342 0-.658.1-.925.275-.2-2.358-2.15-4.2-4.542-4.2-1.158 0-2.217.433-3.017 1.142z"/>
+            </svg>
+            Listen on SoundCloud
+          </a>
+        </div>
+
+        <!-- Waveform in SoundCloud orange -->
+        <div style="display:flex;align-items:center;gap:4px;height:80px;justify-content:center;">
+          <div style="width:4px;height:20%;background:#ff5500;opacity:0.3;border-radius:2px;"></div>
+          <div style="width:4px;height:55%;background:#ff5500;opacity:0.5;border-radius:2px;"></div>
+          <div style="width:4px;height:80%;background:#ff5500;opacity:0.7;border-radius:2px;"></div>
+          <div style="width:4px;height:40%;background:#ff5500;opacity:0.5;border-radius:2px;"></div>
+          <div style="width:4px;height:95%;background:#ff5500;opacity:1;border-radius:2px;"></div>
+          <div style="width:4px;height:60%;background:#ff5500;opacity:0.7;border-radius:2px;"></div>
+          <div style="width:4px;height:100%;background:#ff8800;opacity:1;border-radius:2px;"></div>
+          <div style="width:4px;height:70%;background:#ff5500;opacity:0.8;border-radius:2px;"></div>
+          <div style="width:4px;height:45%;background:#ff5500;opacity:0.5;border-radius:2px;"></div>
+          <div style="width:4px;height:85%;background:#ff8800;opacity:0.85;border-radius:2px;"></div>
+          <div style="width:4px;height:30%;background:#ff5500;opacity:0.4;border-radius:2px;"></div>
+          <div style="width:4px;height:65%;background:#ff5500;opacity:0.65;border-radius:2px;"></div>
+          <div style="width:4px;height:50%;background:#ff5500;opacity:0.55;border-radius:2px;"></div>
+          <div style="width:4px;height:90%;background:#ff8800;opacity:0.9;border-radius:2px;"></div>
+          <div style="width:4px;height:35%;background:#ff5500;opacity:0.4;border-radius:2px;"></div>
+          <div style="width:4px;height:75%;background:#ff5500;opacity:0.75;border-radius:2px;"></div>
+          <div style="width:4px;height:55%;background:#ff5500;opacity:0.6;border-radius:2px;"></div>
+          <div style="width:4px;height:100%;background:#ff8800;opacity:1;border-radius:2px;"></div>
+          <div style="width:4px;height:40%;background:#ff5500;opacity:0.45;border-radius:2px;"></div>
+          <div style="width:4px;height:70%;background:#ff5500;opacity:0.7;border-radius:2px;"></div>
+          <div style="width:4px;height:25%;background:#ff5500;opacity:0.3;border-radius:2px;"></div>
+          <div style="width:4px;height:60%;background:#ff5500;opacity:0.6;border-radius:2px;"></div>
+          <div style="width:4px;height:80%;background:#ff8800;opacity:0.8;border-radius:2px;"></div>
+          <div style="width:4px;height:45%;background:#ff5500;opacity:0.5;border-radius:2px;"></div>
+          <div style="width:4px;height:95%;background:#ff8800;opacity:0.95;border-radius:2px;"></div>
+          <div style="width:4px;height:30%;background:#ff5500;opacity:0.35;border-radius:2px;"></div>
+          <div style="width:4px;height:65%;background:#ff5500;opacity:0.65;border-radius:2px;"></div>
+          <div style="width:4px;height:50%;background:#ff5500;opacity:0.55;border-radius:2px;"></div>
+          <div style="width:4px;height:85%;background:#ff8800;opacity:0.85;border-radius:2px;"></div>
+          <div style="width:4px;height:20%;background:#ff5500;opacity:0.25;border-radius:2px;"></div>
+        </div>
+      </div>
+    </div>
+
+<!-- Songs -->
+      <div style="margin-top:3.5rem;">
+        <p style="font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:#ff5500;margin-bottom:1.2rem;">My Tracks</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;">
+
+          <!-- Song 1 -->
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,85,0,0.2);border-radius:8px;padding:1.2rem;display:flex;flex-direction:column;gap:0.75rem;">
+            <img src="pic/Coverart.png" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;">
+            <div>
+              <p style="color:white;font-weight:600;font-size:0.95rem;">4loveormoney</p>
+              <p style="color:rgba(255,255,255,0.4);font-size:0.8rem;margin-top:0.2rem;">not4mi</p>
+            </div>
+            <audio controls style="width:100%;accent-color:#ff5500;">
+              <source src="song/song1.mp3" type="audio/mpeg">
+            </audio>
+          </div>
+
+          <!-- Song 2 -->
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,85,0,0.2);border-radius:8px;padding:1.2rem;display:flex;flex-direction:column;gap:0.75rem;">
+            <img src="pic/Coverart.png" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;">
+            <div>
+              <p style="color:white;font-weight:600;font-size:0.95rem;">hey!</p>
+              <p style="color:rgba(255,255,255,0.4);font-size:0.8rem;margin-top:0.2rem;">not4mi</p>
+            </div>
+            <audio controls style="width:100%;accent-color:#ff5500;">
+              <source src="song/song2.mp3" type="audio/mpeg">
+            </audio>
+          </div>
+
+          <!-- Song 3 -->
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,85,0,0.2);border-radius:8px;padding:1.2rem;display:flex;flex-direction:column;gap:0.75rem;">
+            <img src="pic/Coverart.png" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;">
+            <div>
+              <p style="color:white;font-weight:600;font-size:0.95rem;">love4u</p>
+              <p style="color:rgba(255,255,255,0.4);font-size:0.8rem;margin-top:0.2rem;">not4mi</p>
+            </div>
+            <audio controls style="width:100%;accent-color:#ff5500;">
+              <source src="song/song3.mp3" type="audio/mpeg">
+            </audio>
+          </div>
+
+        </div>
+      </div>
+    
+<!-- Video showcase -->
+      <div style="margin-top:3.5rem;">
+        <p style="font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:#ff5500;margin-bottom:1rem;">Featured Track</p>
+        <video controls style="width:100%;max-width:700px;border-radius:8px;border:1px solid rgba(255,85,0,0.25);display:block;">
+          <source src="video/not4mi.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.4);margin-top:0.75rem;">Self-edited music video — original track written and edited by me.</p>
+      </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-label">Say Hello</p>
+      <h2 class="section-heading">Get In Touch</h2>
+      <div class="divider"></div>
+      <div class="contact-grid">
+        <div>
+          <p class="contact-intro">
+            Whether you have a project in mind, want to collaborate, or just want to say hi —
+            my inbox is always open.
+          </p>
+        </div>
+        <div class="contact-links">
+
+          <a href="mailto:m.amirhafiz05@gmail.com" class="contact-item">
+            <div class="contact-icon">  
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m2 7 10 7 10-7"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-label">Email</p>
+              <p class="contact-value">m.amirhafiz05@gmail.com</p>
+            </div>
+          </a>
+
+          <a href="https://www.linkedin.com/in/amir-hafiz-9376b6419/" target="_blank" class="contact-item">
+            <div class="contact-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="2"/>
+                <path d="M7 10v7M7 7v.01M12 10v7m0-5a3 3 0 0 1 5 2v3"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-label">LinkedIn</p>
+              <p class="contact-value">https://www.linkedin.com/in/amir-hafiz-9376b6419/</p>
+            </div>
+          </a>
+
+          <a href="https://github.com/amirhafiz444" target="_blank" class="contact-item">
+            <div class="contact-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-label">GitHub</p>
+              <p class="contact-value">github.com/amirhafiz444</p>
+            </div>
+          </a>
+
+          <a href="https://instagram.com/liminality444" target="_blank" class="contact-item">
+  <div class="contact-icon">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="2" y="2" width="20" height="20" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+    </svg>
+  </div>
+  <div>
+    <p class="contact-label">Instagram</p>
+    <p class="contact-value">@liminality444</p>
+  </div>
+</a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">Amir Hafiz</span>
+    <p>© 2026 Amir Hafiz. All rights reserved.</p>
+  </footer>
+
+<a href="#" style="position:fixed;bottom:2rem;right:2rem;width:42px;height:42px;background:var(--gold);color:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;z-index:999;opacity:0.85;transition:opacity 0.2s;" title="Back to top">↑</a>
+
+</body>
+</html>
